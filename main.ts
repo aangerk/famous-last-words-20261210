@@ -20,6 +20,11 @@ if (LINE.trim().length === 0) {
 if (LINE.includes("\n") || LINE.includes("\r")) {
   throw new Error("entry must be a single line");
 }
+// A trailing space or tab is invisible in the entry but counts against the
+// 140-character gate and looks like a mistake to the judges; fail loudly.
+if (LINE !== LINE.trimEnd()) {
+  throw new Error("entry has trailing white space");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
